@@ -1,0 +1,24 @@
+{
+  "name": "ecommerce-app-nilLang",
+  "version": "1.0.0",
+  "description": "সার্বভৌম ইকমার্স প্ল্যাটফর্ম (NilBazaar) — নীলাং (NilLang) ও আলাপ (Alap) ফ্রেমওয়ার্কে নির্মিত",
+  "author": "Joysriram Sarkar",
+  "license": "AGPL-3.0",
+  "entry": "src/main.nil",
+  "main": "src/main.nil",
+  "targets": ["web", "onuron", "windows", "linux", "android"],
+  "capabilities": [
+    "stdout",
+    "stdin",
+    "clock",
+    "random",
+    "filesystem",
+    "network"
+  ],
+  "dependencies": {
+    "alap/web": "^1.0.0",
+    "alap/data": "^1.0.0",
+    "alap/money": "^1.0.0",
+    "alap/ui": "^1.0.0"
+  }
+}

@@ -1,0 +1,111 @@
+// NilBazaar Shopping Cart Engine
+
+import "./money.nil" as Money;
+
+fn createCart() {
+    return {
+        "items": [],
+        "subtotal": 0,
+        "discount": 0,
+        "couponCode": "",
+        "vat": 0,
+        "shipping": 0,
+        "total": 0,
+        "itemCount": 0
+    };
+}
+
+fn addItem(cart, product, qty) {
+    if (qty <= 0) {
+        return cart;
+    }
+    let found = false;
+    let i = 0;
+    while (i < len(cart.items)) {
+        if (cart.items[i].id == product.id) {
+            cart.items[i].qty = cart.items[i].qty + qty;
+            found = true;
+            break;
+        }
+        i = i + 1;
+    }
+    if (!found) {
+        let lineItem = {
+            "id": product.id,
+            "title": product.title,
+            "titleBn": product.titleBn,
+            "price": product.price,
+            "qty": qty,
+            "icon": product.icon
+        };
+        cart.items = push(cart.items, lineItem);
+    }
+    return recalculateCart(cart);
+}
+
+fn updateItemQty(cart, productId, newQty) {
+    if (newQty <= 0) {
+        return removeItem(cart, productId);
+    }
+    let i = 0;
+    while (i < len(cart.items)) {
+        if (cart.items[i].id == productId) {
+            cart.items[i].qty = newQty;
+            break;
+        }
+        i = i + 1;
+    }
+    return recalculateCart(cart);
+}
+
+fn removeItem(cart, productId) {
+    let newItems = [];
+    for item in cart.items {
+        if (item.id != productId) {
+            newItems = push(newItems, item);
+        }
+    }
+    cart.items = newItems;
+    return recalculateCart(cart);
+}
+
+fn recalculateCart(cart) {
+    let sub = 0;
+    let count = 0;
+    for item in cart.items {
+        sub = sub + (item.price * item.qty);
+        count = count + item.qty;
+    }
+    cart.subtotal = sub;
+    cart.itemCount = count;
+
+    // Apply coupon discount if any
+    let disc = 0;
+    if (cart.couponCode == "NILANG20") {
+        disc = (sub * 20) / 100; // 20% discount
+    } else if (cart.couponCode == "ONURON500") {
+        disc = sub > 500 ? 500 : sub;
+    }
+    cart.discount = disc;
+
+    let discountedSub = sub - disc;
+    if (discountedSub < 0) { discountedSub = 0; }
+
+    // 5% standard VAT on discounted subtotal
+    cart.vat = Money.calcVat(discountedSub, 5);
+
+    // Free shipping above ৳3000 or with FREESHIP coupon
+    if (cart.couponCode == "FREESHIP" || discountedSub >= 3000 || count == 0) {
+        cart.shipping = 0;
+    } else {
+        cart.shipping = 60; // Standard Dhaka shipping
+    }
+
+    if (count == 0) {
+        cart.total = 0;
+    } else {
+        cart.total = discountedSub + cart.vat + cart.shipping;
+    }
+
+    return cart;
+}

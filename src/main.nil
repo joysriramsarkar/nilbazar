@@ -1,0 +1,59 @@
+// NilBazaar (নীলবাজার) — Sovereign eCommerce Core Application
+// Powered by Nilang Language & Alap Framework
+
+import "./domain/money.nil" as Money;
+import "./domain/catalog.nil" as Catalog;
+import "./domain/cart.nil" as Cart;
+import "./domain/coupon.nil" as Coupon;
+import "./domain/checkout.nil" as Checkout;
+
+puts("╔══════════════════════════════════════════════════════════════╗");
+puts("║    🛍️  নীলবাজার (NilBazaar) — Onuron Sovereign eCommerce     ║");
+puts("║        Powered by Nilang Language & Alap Web Framework       ║");
+puts("╚══════════════════════════════════════════════════════════════╝");
+
+let catalog = Catalog.createCatalog();
+puts("📦 পণ্য ক্যাটালগ লোড সম্পন্ন: মোট \(len(catalog)) টি প্রিমিয়াম আইটেম");
+
+// Demo Transaction Simulation
+puts("\n--- [১. শপিং কার্ট সিমুলেশন] ---");
+let cart = Cart.createCart();
+let p1 = catalog[0]; // Onuron Sovereign Phone
+let p2 = catalog[4]; // Onuron OS Book
+let p3 = catalog[6]; // Nilang Hoodie
+
+cart = Cart.addItem(cart, p1, 1);
+cart = Cart.addItem(cart, p2, 2);
+cart = Cart.addItem(cart, p3, 1);
+
+puts("কার্টে পণ্য যোগ করা হয়েছে: \(cart.itemCount) টি আইটেম");
+puts("সাবটোটাল: " + Money.formatBdt(cart.subtotal));
+
+puts("\n--- [২. কুপন ছাড় প্রযোজ্য] ---");
+let couponRes = Coupon.applyCouponToCart(cart, "NILANG20");
+puts(couponRes.msg);
+puts("ছাড়ের পরিমাণ: " + Money.formatBdt(cart.discount));
+puts("৫% ভ্যাট: " + Money.formatBdt(cart.vat));
+puts("ডেলিভারি চার্জ: " + Money.formatBdt(cart.shipping));
+puts("সর্বমোট প্রদেয় বিল: " + Money.formatBdt(cart.total));
+
+puts("\n--- [৩. চেকআউট ও পেমেন্ট প্রসেসিং] ---");
+let customer = {
+    "name": "জয়শ্রীরাম সরকার",
+    "phone": "01700000000",
+    "address": "বাড়ি ১২, রোড ৪, ধানমন্ডি, ঢাকা",
+    "division": "ঢাকা"
+};
+
+let orderRes = Checkout.createOrder(cart, customer, "onuronpay", "NIL-BIO-KEY-99");
+if (orderRes.success) {
+    let order = orderRes.order;
+    puts("🎉 অর্ডার সফলভাবে সম্পন্ন হয়েছে!");
+    puts("ট্র্যাকিং আইডি: " + order.orderId);
+    puts("পেমেন্ট গেটওয়ে: " + order.payment.gateway + " | ট্রানজ্যাকশন: " + order.payment.txId);
+    puts("আনুমানিক ডেলিভারি: " + order.estimatedDelivery);
+} else {
+    puts("❌ অর্ডার ব্যর্থ: " + orderRes.error);
+}
+
+puts("\n🚀 নীলবাজার ব্যাকএন্ড ইঞ্জিন প্রস্তুত। ওয়েব সার্ভার http://localhost:8088 এ সক্রিয় হতে পারে।");

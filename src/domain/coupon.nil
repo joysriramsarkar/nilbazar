@@ -1,0 +1,26 @@
+// NilBazaar Coupon & Promo Engine
+
+import "./cart.nil" as Cart;
+
+fn validateCoupon(code) {
+    if (code == "NILANG20") {
+        return { "valid": true, "type": "PERCENT", "value": 20, "desc": "২০% বিশেষ ছাড়" };
+    }
+    if (code == "ONURON500") {
+        return { "valid": true, "type": "FLAT", "value": 500, "desc": "৳৫০০ ফ্ল্যাট ছাড়" };
+    }
+    if (code == "FREESHIP") {
+        return { "valid": true, "type": "SHIPPING", "value": 0, "desc": "ফ্রি ডেলিভারি" };
+    }
+    return { "valid": false, "type": "NONE", "value": 0, "desc": "অবৈধ বা মেয়াদোত্তীর্ণ কুপন কোড" };
+}
+
+fn applyCouponToCart(cart, code) {
+    let check = validateCoupon(code);
+    if (!check.valid) {
+        return { "ok": false, "msg": check.desc, "cart": cart };
+    }
+    cart.couponCode = code;
+    Cart.recalculateCart(cart);
+    return { "ok": true, "msg": "কুপন কোড সফলভাবে প্রযোজ্য হয়েছে: " + check.desc, "cart": cart };
+}

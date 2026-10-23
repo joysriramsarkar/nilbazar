@@ -1,0 +1,22 @@
+// Alap Declarative ProductCard Component
+import { Component, Column, Text, Button } from "alap/ui";
+
+@Component
+component ProductCard {
+    @Prop id: String;
+    @Prop title: String;
+    @Prop price: Int;
+    @Prop badge: String;
+    @Prop onAddToCart: Function;
+
+    build() {
+        Column {
+            Text(self.badge)
+            Text(self.title)
+            Text("৳" + "\(self.price)")
+            Button("কার্টে যোগ করুন") {
+                self.onAddToCart(self.id);
+            }
+        }
+    }
+}

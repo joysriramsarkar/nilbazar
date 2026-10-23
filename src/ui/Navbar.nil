@@ -1,0 +1,18 @@
+// Alap Declarative Navbar Component
+import { Component, Row, Column, Text, Button, Image } from "alap/ui";
+
+@Component
+component Navbar {
+    @Prop brandTitle: String = "নীলবাজার";
+    @Prop cartItemCount: Int = 0;
+    @Prop onCartClick: Function;
+
+    build() {
+        Row {
+            Text(self.brandTitle)
+            Button("কার্ট (" + "\(self.cartItemCount)" + ")") {
+                self.onCartClick();
+            }
+        }
+    }
+}

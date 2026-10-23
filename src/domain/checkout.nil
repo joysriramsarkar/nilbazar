@@ -1,0 +1,61 @@
+// NilBazaar Order & Checkout Orchestrator
+
+import "./cart.nil" as Cart;
+import "./payment.nil" as Payment;
+
+fn validateShipping(info) {
+    if (len(info.name) < 2) {
+        return { "valid": false, "err": "গ্রাহকের নাম আবশ্যক" };
+    }
+    if (len(info.phone) < 11) {
+        return { "valid": false, "err": "সঠিক ১১ ডিজিটের মোবাইল নম্বর প্রদান করুন" };
+    }
+    if (len(info.address) < 5) {
+        return { "valid": false, "err": "বিস্তারিত ডেলিভারি ঠিকানা প্রদান করুন" };
+    }
+    return { "valid": true, "err": "" };
+}
+
+fn createOrder(cart, shippingInfo, paymentGateway, accountRef) {
+    let val = validateShipping(shippingInfo);
+    if (!val.valid) {
+        return { "success": false, "error": val.err, "order": null };
+    }
+    if (len(cart.items) == 0) {
+        return { "success": false, "error": "শপিং কার্ট খালি, কোনো পণ্য নেই", "order": null };
+    }
+
+    let payRes = Payment.processPayment(paymentGateway, cart.total, accountRef);
+    if (!payRes.success) {
+        return { "success": false, "error": payRes.error, "order": null };
+    }
+
+    let orderId = "NBZ-2026-8842";
+    let order = {
+        "orderId": orderId,
+        "items": cart.items,
+        "subtotal": cart.subtotal,
+        "discount": cart.discount,
+        "vat": cart.vat,
+        "shipping": cart.shipping,
+        "total": cart.total,
+        "customer": shippingInfo,
+        "payment": payRes,
+        "status": "CONFIRMED",
+        "createdAt": "2026-10-23 12:35",
+        "estimatedDelivery": "24-48 Hours"
+    };
+
+    return { "success": true, "error": "", "order": order };
+}
+
+fn trackOrderTimeline(status) {
+    let steps = [
+        { "name": "অর্ডার গৃহীত", "done": true },
+        { "name": "পেমেন্ট নিশ্চিত", "done": status != "PENDING" },
+        { "name": "প্যাকেজিং সম্পন্ন", "done": status == "PROCESSING" || status == "SHIPPED" || status == "DELIVERED" },
+        { "name": "কুরিয়ারে হস্তান্তর", "done": status == "SHIPPED" || status == "DELIVERED" },
+        { "name": "ডেলিভারি সম্পন্ন", "done": status == "DELIVERED" }
+    ];
+    return steps;
+}

@@ -1,0 +1,21 @@
+// NilBazaar Money & Currency Engine
+// Handles minor units (paisa) to avoid floating point inaccuracies
+
+fn formatBdt(amount) {
+    return "৳" + "\(amount)";
+}
+
+fn calcVat(amount, vatPct) {
+    return (amount * vatPct) / 100;
+}
+
+fn calcDiscount(amount, pct) {
+    return (amount * pct) / 100;
+}
+
+fn calcShipping(subtotal, threshold, baseFee) {
+    if (subtotal >= threshold) {
+        return 0; // Free shipping
+    }
+    return baseFee;
+}

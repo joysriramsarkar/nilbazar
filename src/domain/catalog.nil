@@ -1,0 +1,147 @@
+// NilBazaar Product Catalog Engine
+
+fn createCatalog() {
+    let items = [];
+    
+    // 1. Onuron Sovereign Devices
+    items = push(items, {
+        "id": "prod-01",
+        "title": "Onuron Sovereign Phone 1",
+        "titleBn": "অনুরণ সার্বভৌম ফোন ১",
+        "category": "devices",
+        "price": 28500,
+        "originalPrice": 32000,
+        "stock": 45,
+        "rating": 4.9,
+        "badge": "Hot",
+        "icon": "📱",
+        "description": "অনুরণ ওএস চালিত শতভাগ স্বাধীন ও নিরাপদ মোবাইল ডিভাইস। জিরো-টেলিমেট্রি সিকিউরিটি।"
+    });
+
+    items = push(items, {
+        "id": "prod-02",
+        "title": "NilTab Developer Pad",
+        "titleBn": "নীলট্যাব ডেভেলপার প্যাড",
+        "category": "devices",
+        "price": 38000,
+        "originalPrice": 42000,
+        "stock": 20,
+        "rating": 4.8,
+        "badge": "New",
+        "icon": "💻",
+        "description": "নীলাং কম্পাইলার ও আলাপ ফ্রেমওয়ার্ক অপ্টিমাইজড ১১ ইঞ্চি 2K ট্যাবলেট।"
+    });
+
+    // 2. Electronics & Accessories
+    items = push(items, {
+        "id": "prod-03",
+        "title": "NilSound ANC Wireless Headphones",
+        "titleBn": "নীলসাউন্ড নয়েজ ক্যানসিলিং হেডফোন",
+        "category": "electronics",
+        "price": 4500,
+        "originalPrice": 5500,
+        "stock": 60,
+        "rating": 4.7,
+        "badge": "Sale",
+        "icon": "🎧",
+        "description": "PipeWire অডিও ড্রাইভার অপ্টিমাইজড হাই-রেজুলিউশন হেডফোন।"
+    });
+
+    items = push(items, {
+        "id": "prod-04",
+        "title": "Mechanical Keyboard RGB (Nil Blue)",
+        "titleBn": "মেকানিক্যাল কীবোর্ড (নীল সুইচ)",
+        "category": "electronics",
+        "price": 3200,
+        "originalPrice": 3800,
+        "stock": 80,
+        "rating": 4.6,
+        "badge": "Popular",
+        "icon": "⌨️",
+        "description": "প্রোগ্রামারদের জন্য প্রিমিয়াম ক্লিকি মেকানিক্যাল কীবোর্ড।"
+    });
+
+    // 3. Books & Knowledge
+    items = push(items, {
+        "id": "prod-05",
+        "title": "Onuron OS Architecture Guide",
+        "titleBn": "অনুরণ ওএস আর্কিটেকচার গাইড",
+        "category": "books",
+        "price": 650,
+        "originalPrice": 800,
+        "stock": 150,
+        "rating": 5.0,
+        "badge": "Bestseller",
+        "icon": "📖",
+        "description": "সার্বভৌম কম্পিউটিং ও অপারেটিং সিস্টেম আর্কিটেকচারের পূর্ণাঙ্গ গ্রন্থ।"
+    });
+
+    items = push(items, {
+        "id": "prod-06",
+        "title": "Mastering Nilang & Alap",
+        "titleBn": "মাস্টারিং নীলাং ও আলাপ ফ্রেমওয়ার্ক",
+        "category": "books",
+        "price": 750,
+        "originalPrice": 900,
+        "stock": 110,
+        "rating": 4.9,
+        "badge": "Essential",
+        "icon": "📚",
+        "description": "১৫০টি ব্যবহারিক কোড প্যাটার্ন ও এন্টারপ্রাইজ প্রজেক্টের রেফারেন্স।"
+    });
+
+    // 4. Fashion & Apparel
+    items = push(items, {
+        "id": "prod-07",
+        "title": "Nilang Developer Hoodie (Black)",
+        "titleBn": "নীলাং ডেভেলপার হুডি (কালো)",
+        "category": "fashion",
+        "price": 1850,
+        "originalPrice": 2200,
+        "stock": 75,
+        "rating": 4.8,
+        "badge": "Trending",
+        "icon": "🧥",
+        "description": "প্রিমিয়াম ১০০% অর্গানিক কটন প্রোগ্রামার হুডি।"
+    });
+
+    items = push(items, {
+        "id": "prod-08",
+        "title": "Onuron Tech Backpack",
+        "titleBn": "অনুরণ টেক ব্যাকপ্যাক",
+        "category": "fashion",
+        "price": 2400,
+        "originalPrice": 2900,
+        "stock": 40,
+        "rating": 4.7,
+        "badge": "Sale",
+        "icon": "🎒",
+        "description": "ওয়াটারপ্রুফ অ্যান্টি-থেফট ১৫.৬ ইঞ্চি ল্যাপটপ ব্যাগ।"
+    });
+
+    return items;
+}
+
+fn findProductById(cat, id) {
+    let i = 0;
+    while (i < len(cat)) {
+        if (cat[i].id == id) {
+            return cat[i];
+        }
+        i = i + 1;
+    }
+    return null;
+}
+
+fn filterCatalog(cat, category) {
+    if (category == "all" || category == "") {
+        return cat;
+    }
+    let res = [];
+    for item in cat {
+        if (item.category == category) {
+            res = push(res, item);
+        }
+    }
+    return res;
+}

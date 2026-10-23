@@ -1,0 +1,38 @@
+// NilBazaar Multi-Channel Payment Processor
+
+fn processPayment(gateway, amount, accountRef) {
+    if (amount <= 0) {
+        return { "success": false, "error": "পেমেন্টের পরিমাণ শূন্য হতে পারে না", "txId": "" };
+    }
+    
+    // Simulate transaction IDs
+    let txPrefix = "TX-";
+    if (gateway == "bkash") {
+        txPrefix = "BK-";
+    } else if (gateway == "nagad") {
+        txPrefix = "NG-";
+    } else if (gateway == "onuronpay") {
+        txPrefix = "OP-";
+    } else if (gateway == "card") {
+        txPrefix = "CD-";
+    } else if (gateway == "cod") {
+        return {
+            "success": true,
+            "gateway": "Cash On Delivery",
+            "amount": amount,
+            "txId": "COD-PENDING",
+            "status": "PAYMENT_ON_DELIVERY"
+        };
+    } else {
+        return { "success": false, "error": "অসমর্থিত পেমেন্ট মেথড", "txId": "" };
+    }
+
+    let dummyId = txPrefix + "987654";
+    return {
+        "success": true,
+        "gateway": gateway,
+        "amount": amount,
+        "txId": dummyId,
+        "status": "SETTLED"
+    };
+}

@@ -1,0 +1,75 @@
+// NilBazaar Automated Test Suite
+
+import "../src/domain/money.nil" as Money;
+import "../src/domain/catalog.nil" as Catalog;
+import "../src/domain/cart.nil" as Cart;
+import "../src/domain/coupon.nil" as Coupon;
+import "../src/domain/checkout.nil" as Checkout;
+
+puts("🧪 নীলবাজার (NilBazaar) ইন্টিগ্রেশন টেস্ট স্যুট চালু হচ্ছে...\n");
+
+let passed = 0;
+let total = 0;
+
+fn assert(condition, testName) {
+    total = total + 1;
+    if (condition) {
+        passed = passed + 1;
+        puts("  ✅ [PASS] " + testName);
+    } else {
+        puts("  ❌ [FAIL] " + testName);
+    }
+}
+
+// Test 1: Catalog Creation
+let cat = Catalog.createCatalog();
+assert(len(cat) >= 8, "ক্যাটালগে কমপক্ষে ৮টি পণ্য উপস্থিত রয়েছে");
+
+// Test 2: Product by ID
+let phone = Catalog.findProductById(cat, "prod-01");
+assert(phone != null && phone.price == 28500, "পণ্য আইডি prod-01 সফলভাবে পাওয়া গেছে");
+
+// Test 3: Category Filtering
+let devices = Catalog.filterCatalog(cat, "devices");
+assert(len(devices) == 2, "devices ক্যাটাগরিতে সঠিক ২ টি পণ্য ফিল্টার হয়েছে");
+
+// Test 4: Cart Initialization
+let cart = Cart.createCart();
+assert(cart.itemCount == 0 && cart.total == 0, "নতুন কার্ট সফলভাবে শূন্য অবস্থায় তৈরি হয়েছে");
+
+// Test 5: Add Item
+let book = Catalog.findProductById(cat, "prod-05");
+cart = Cart.addItem(cart, book, 2); // 650 * 2 = 1300
+assert(cart.subtotal == 1300 && cart.itemCount == 2, "কার্টে ২টি বই যোগ করার পর সাবটোটাল ১৩০০ টাকা");
+
+// Test 6: Update Quantity
+cart = Cart.updateItemQty(cart, "prod-05", 3); // 650 * 3 = 1950
+assert(cart.subtotal == 1950 && cart.itemCount == 3, "পরিমাণ ৩ করার পর সাবটোটাল ১৯৫০ টাকা");
+
+// Test 7: Coupon NILANG20 (20% off)
+let cRes = Coupon.applyCouponToCart(cart, "NILANG20");
+// 1950 - 20% (390) = 1560; VAT 5% of 1560 = 78; shipping = 60; Total = 1698
+assert(cRes.ok && cart.discount == 390, "২০% কুপন ডিসকাউন্ট ৩৯০ টাকা সঠিকভাবে গণনাকৃত");
+
+// Test 8: Free Shipping Condition
+let bigItem = Catalog.findProductById(cat, "prod-02"); // 38000
+cart = Cart.addItem(cart, bigItem, 1);
+assert(cart.shipping == 0, "৳৩০০০ এর বেশি অর্ডারে ফ্রি ডেলিভারি (Shipping = 0)");
+
+// Test 9: Shipping Validation Failure
+let badCustomer = { "name": "J", "phone": "123", "address": "Dhk", "division": "Dhaka" };
+let failOrder = Checkout.createOrder(cart, badCustomer, "cod", "");
+assert(!failOrder.success, "ভুল ঠিকানায় চেকআউট সঠিকভাবে প্রত্যাখ্যাত হয়েছে");
+
+// Test 10: Successful Order Placement
+let goodCustomer = { "name": "জয় সরকার", "phone": "01711223344", "address": "গুলশান ২, ঢাকা", "division": "Dhaka" };
+let successOrder = Checkout.createOrder(cart, goodCustomer, "bkash", "01711223344");
+assert(successOrder.success && successOrder.order.orderId == "NBZ-2026-8842", "সঠিক তথ্যে অর্ডার সফলভাবে তৈরি হয়েছে");
+
+puts("\n----------------------------------------------------------");
+puts("📊 টেস্ট ফলাফল: \(passed)/\(total) টি টেস্ট পাস করেছে।");
+if (passed == total) {
+    puts("🎉 সকল টেস্ট সফলভাবে পাস করেছে!");
+} else {
+    puts("⚠️ কিছু টেস্ট ব্যর্থ হয়েছে।");
+}

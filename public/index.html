@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নীলবাজার (NilBazaar) — Onuron Sovereign eCommerce Platform</title>
+  <meta name="description" content="নীলাং (NilLang) ও আলাপ (Alap) ওয়েব ফ্রেমওয়ার্কে চালিত প্রথম সার্বভৌম এন্টারপ্রাইজ ইকমার্স প্ল্যাটফর্ম।" />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-content">
+      <span class="badge-pulse">🎉 অফার</span>
+      <span class="announcement-text" id="announcementText">বিশেষ উদ্বোধন অফার! কুপন কোড <code class="promo-code-tag" onclick="copyPromoCode('NILANG20')">NILANG20</code> ব্যবহারে পান ২০% অতিরিক্ত ছাড়!</span>
+      <button class="copy-tag-btn" onclick="copyPromoCode('NILANG20')">কপি করুন</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-logo" onclick="resetFilters()">
+          <span class="brand-icon">🛍️</span>
+          <div class="brand-titles">
+            <span class="brand-name">নীলবাজার</span>
+            <span class="brand-sub">NilBazaar · Alap Web</span>
+          </div>
+        </div>
+        <div class="engine-badge" id="engineBadge" title="Nilang Language & Alap Runtime Connected">
+          <span class="status-dot"></span>
+          <span class="engine-text">NilVM v0.1.0 • স্যান্ডবক্স সক্রিয়</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-section">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="পণ্য খুঁজুন (যেমন: ফোন, বই, কীবোর্ড)..." autocomplete="off" />
+          <span class="search-shortcut" title="শর্টকাট">/</span >
+          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" style="display: none;">✕</button>
+        </div>
+      </div>
+
+      <!-- Navigation & Actions -->
+      <div class="header-actions">
+        <button class="icon-action-btn" id="langToggleBtn" onclick="toggleLanguage()" title="ভাষা পরিবর্তন করুন">
+          <span class="btn-icon">🌐</span>
+          <span class="btn-label" id="langLabel">EN</span>
+        </button>
+
+        <button class="icon-action-btn" id="themeToggleBtn" onclick="toggleTheme()" title="থিম পরিবর্তন করুন">
+          <span class="btn-icon" id="themeIcon">☀️</span>
+        </button>
+
+        <button class="icon-action-btn" id="diagBtn" onclick="openDiagModal()" title="নীলাং আর্কিটেকচার ও রানটাইম ডায়াগনস্টিক">
+          <span class="btn-icon">⚡</span>
+          <span class="badge-pill">Nilang</span>
+        </button>
+
+        <button class="icon-action-btn" id="trackOrderNavBtn" onclick="openTrackModal()" title="অর্ডার ট্র্যাক করুন">
+          <span class="btn-icon">📦</span>
+          <span class="btn-label" id="trackNavText">ট্র্যাক</span>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button class="cart-trigger-btn" id="cartTriggerBtn" onclick="toggleCartDrawer()">
+          <div class="cart-btn-icon-wrapper">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+          </div>
+          <div class="cart-btn-price">
+            <span class="cart-subtotal-header" id="cartHeaderTotal">৳0</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-layout">
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-glass-card">
+        <div class="hero-content">
+          <div class="hero-chip">
+            <span class="hero-chip-icon">🛡️</span>
+            <span>অনুরণ ওএস সার্বভৌম প্রযুক্তির অফিসিয়াল বাজার</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">সার্বভৌম প্রযুক্তির আধুনিক মার্কেটপ্লেস</h1>
+          <p class="hero-description" id="heroDesc">
+            নীলাং (NilLang) প্রোগ্রামিং ভাষা ও আলাপ (Alap) রিঅ্যাক্টিভ ওয়েব ইঞ্জিনে নির্মিত বিশ্বের প্রথম ক্যাপাবিলিটি-সিকিউর ইকমার্স অ্যাপ্লিকেশন। জিরো-টেলিমেট্রি এবং শতভাগ নিরাপদ কেনাকাটা।
+          </p>
+
+          <div class="hero-perks">
+            <div class="perk-item">
+              <span class="perk-icon">🚚</span>
+              <span class="perk-text">৳৩০০০+ অর্ডারে <strong>ফ্রি হোম ডেলিভারি</strong></span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">⚡</span>
+              <span class="perk-text">২৪–৪৮ ঘণ্টার মধ্যে <strong>সারা দেশে কুরিয়ার</strong></span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🔒</span>
+              <span class="perk-text">অনুরণ পে, বিকাশ ও ক্যাশ অন ডেলিভারি</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-promo-card">
+          <div class="promo-card-glow"></div>
+          <div class="promo-card-inner">
+            <span class="promo-tag">সীমিত সময়ের অফার</span>
+            <h3 class="promo-headline">২০% ছাড় ভাউচার</h3>
+            <p class="promo-sub">ক্যাশআউটে কুপন কোড দিন ও তাৎক্ষণিক ছাড় পান</p>
+            <div class="promo-code-box" onclick="copyPromoCode('NILANG20')">
+              <span class="promo-code-title">NILANG20</span>
+              <span class="promo-copy-hint">কপি করুন 📋</span>
+            </div>
+            <small class="promo-expiry">যেকোনো পণ্য কেনার ক্ষেত্রে প্রযোজ্য</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Nav Bar & Sorting -->
+    <section class="controls-section">
+      <div class="categories-nav" id="categoriesNav">
+        <button class="category-pill active" data-cat="all" onclick="selectCategory('all')">
+          <span class="cat-icon">✨</span>
+          <span class="cat-name">সব পণ্য</span>
+        </button>
+        <button class="category-pill" data-cat="devices" onclick="selectCategory('devices')">
+          <span class="cat-icon">📱</span>
+          <span class="cat-name">সার্বভৌম ডিভাইস</span>
+        </button>
+        <button class="category-pill" data-cat="electronics" onclick="selectCategory('electronics')">
+          <span class="cat-icon">🎧</span>
+          <span class="cat-name">ইলেকট্রনিক্স</span>
+        </button>
+        <button class="category-pill" data-cat="books" onclick="selectCategory('books')">
+          <span class="cat-icon">📚</span>
+          <span class="cat-name">বই ও প্রকাশনা</span>
+        </button>
+        <button class="category-pill" data-cat="fashion" onclick="selectCategory('fashion')">
+          <span class="cat-icon">🧥</span>
+          <span class="cat-name">লাইফস্টাইল ও মার্চেন্ডাইজ</span>
+        </button>
+      </div>
+
+      <div class="sort-filter-bar">
+        <span class="items-count-label" id="itemsCountLabel">৮টি পণ্য প্রদর্শিত হচ্ছে</span>
+        <div class="sort-dropdown-wrapper">
+          <label for="sortSelect" class="sort-label">সর্ট করুন:</label>
+          <select id="sortSelect" class="sort-select" onchange="handleSortChange(this.value)">
+            <option value="featured">ফিচার্ড / জনপ্রিয়</option>
+            <option value="price-asc">দাম: কম থেকে বেশি</option>
+            <option value="price-desc">দাম: বেশি থেকে কম</option>
+            <option value="rating">সর্বোচ্চ রেটিং</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="products-section">
+      <div class="product-grid" id="productGrid">
+        <!-- Dynamically Rendered by Alap Runtime -->
+      </div>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <span class="empty-icon">🔍</span>
+        <h3 class="empty-title">কোনো পণ্য পাওয়া যায়নি</h3>
+        <p class="empty-desc">অনুগ্রহ করে অন্য কোনো কি-ওয়ার্ড দিয়ে খুঁজুন বা ফিল্টার রিসেট করুন।</p>
+        <button class="btn-primary" onclick="resetFilters()">সব পণ্য দেখুন</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-container quickview-container">
+      <button class="modal-close-btn" onclick="closeQuickView()">✕</button>
+      <div class="quickview-body" id="quickViewContent">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Slide-over Drawer -->
+  <div class="drawer-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span class="drawer-title-icon">🛒</span>
+        <h2 class="drawer-title">শপিং ব্যাগ</h2>
+        <span class="drawer-badge" id="cartDrawerCount">0 টি পণ্য</span>
+      </div>
+      <button class="drawer-close-btn" onclick="toggleCartDrawer()">✕</button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-progress-box">
+      <div class="shipping-progress-text" id="shippingProgressText">
+        <span>আর মাত্র ৳৩০০০ কিনলে ফ্রি ডেলিভারি!</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="shippingProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Empty Cart View -->
+    <div class="empty-cart-view" id="emptyCartView" style="display: none;">
+      <span class="empty-cart-icon">🛒</span>
+      <h3>আপনার শপিং কার্ট খালি</h3>
+      <p>ক্যাটালগ থেকে আপনার পছন্দের প্রযুক্তি পণ্য যোগ করুন।</p>
+      <button class="btn-primary" onclick="toggleCartDrawer()">কেনাকাটা শুরু করুন</button>
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="cart-drawer-footer" id="cartFooter">
+      <!-- Coupon Section -->
+      <div class="coupon-box">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="কুপন কোড (যেমন: NILANG20)" />
+        <button class="coupon-apply-btn" onclick="applyCouponCode()">প্রয়োগ</button>
+      </div>
+      <div class="coupon-message" id="couponMessage"></div>
+
+      <!-- Financial Calculation -->
+      <div class="cost-breakdown">
+        <div class="cost-row">
+          <span>সাবটোটাল</span>
+          <span id="costSubtotal">৳0</span>
+        </div>
+        <div class="cost-row discount-row" id="discountRow" style="display: none;">
+          <span>কুপন ছাড় (<span id="couponTag"></span>)</span>
+          <span id="costDiscount">-৳0</span>
+        </div>
+        <div class="cost-row">
+          <span>ভ্যাট (৫% সরকারি নিয়ম)</span>
+          <span id="costVat">৳0</span>
+        </div>
+        <div class="cost-row">
+          <span>ডেলিভারি চার্জ</span>
+          <span id="costShipping">৳0</span>
+        </div>
+        <div class="cost-row total-row">
+          <span>সর্বমোট প্রদেয়</span>
+          <span class="cost-total-amount" id="costTotal">৳0</span>
+        </div>
+      </div>
+
+      <button class="checkout-btn" onclick="openCheckoutModal()">
+        <span>নিরাপদ চেকআউট সম্পন্ন করুন</span>
+        <span class="checkout-arrow">→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Multi-Step Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-container checkout-container">
+      <button class="modal-close-btn" onclick="closeCheckoutModal()">✕</button>
+
+      <div class="checkout-wizard">
+        <!-- Steps Indicator -->
+        <div class="wizard-steps">
+          <div class="wizard-step active" id="stepIndicator1">
+            <span class="step-num">১</span>
+            <span class="step-label">গ্রাহকের ঠিকানা</span>
+          </div>
+          <div class="wizard-divider"></div>
+          <div class="wizard-step" id="stepIndicator2">
+            <span class="step-num">২</span>
+            <span class="step-label">পেমেন্ট মেথড</span>
+          </div>
+          <div class="wizard-divider"></div>
+          <div class="wizard-step" id="stepIndicator3">
+            <span class="step-num">৩</span>
+            <span class="step-label">অর্ডার নিশ্চিতকরণ</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Address -->
+        <div class="wizard-content" id="checkoutStep1">
+          <h3 class="step-title">ডেলিভারি ও যোগাযোগের তথ্য</h3>
+          <form id="shippingForm" onsubmit="event.preventDefault(); goToStep2();">
+            <div class="form-row">
+              <div class="form-group">
+                <label>গ্রাহকের পূর্ণ নাম <span class="req">*</span></label>
+                <input type="text" id="custName" class="form-input" placeholder="আপনার নাম লিখুন" required />
+              </div>
+              <div class="form-group">
+                <label>মোবাইল নম্বর <span class="req">*</span></label>
+                <input type="tel" id="custPhone" class="form-input" placeholder="০১৭xxxxxxxx" required pattern="[0-9]{11}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>বিভাগ <span class="req">*</span></label>
+                <select id="custDivision" class="form-input" required>
+                  <option value="Dhaka">ঢাকা বিভাগ</option>
+                  <option value="Chittagong">চট্টগ্রাম বিভাগ</option>
+                  <option value="Rajshahi">রাজশাহী বিভাগ</option>
+                  <option value="Khulna">খুলনা বিভাগ</option>
+                  <option value="Sylhet">সিলেট বিভাগ</option>
+                  <option value="Barisal">বরিশাল বিভাগ</option>
+                  <option value="Rangpur">রংপুর বিভাগ</option>
+                  <option value="Mymensingh">ময়মনসিংহ বিভাগ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>শহর / জেলা <span class="req">*</span></label>
+                <input type="text" id="custCity" class="form-input" placeholder="যেমন: ধানমন্ডি, ঢাকা" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>সম্পূর্ণ ঠিকানা (বাসা/রাস্তা/মহল্লা) <span class="req">*</span></label>
+              <textarea id="custAddress" class="form-input" rows="2" placeholder="ডেলিভারির পূর্ণ ঠিকানা" required></textarea>
+            </div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn-secondary" onclick="closeCheckoutModal()">বাতিল</button>
+              <button type="submit" class="btn-primary">পরবর্তী ধাপ: পেমেন্ট →</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Gateway -->
+        <div class="wizard-content" id="checkoutStep2" style="display: none;">
+          <h3 class="step-title">পেমেন্ট মেথড নির্বাচন করুন</h3>
+          <div class="payment-methods-grid">
+            <label class="payment-card selected">
+              <input type="radio" name="paymentGateway" value="onuronpay" checked onchange="handlePaymentChange(this.value)" />
+              <div class="pay-card-inner">
+                <span class="pay-icon">🛡️</span>
+                <div class="pay-details">
+                  <strong>অনুরণ পে (Onuron Pay)</strong>
+                  <small>বায়োমেট্রিক ও এনক্রিপ্টেড সার্বভৌম ওয়ালেট</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentGateway" value="bkash" onchange="handlePaymentChange(this.value)" />
+              <div class="pay-card-inner">
+                <span class="pay-icon">📱</span>
+                <div class="pay-details">
+                  <strong>বিকাশ (bKash)</strong>
+                  <small>ইনস্ট্যান্ট মোবাইল ব্যাংকিং</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentGateway" value="nagad" onchange="handlePaymentChange(this.value)" />
+              <div class="pay-card-inner">
+                <span class="pay-icon">📲</span>
+                <div class="pay-details">
+                  <strong>নগদ (Nagad)</strong>
+                  <small>বাংলাদেশ ডাক বিভাগ</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentGateway" value="card" onchange="handlePaymentChange(this.value)" />
+              <div class="pay-card-inner">
+                <span class="pay-icon">💳</span>
+                <div class="pay-details">
+                  <strong>ক্রেডিট / ডেবিট কার্ড</strong>
+                  <small>ভিসা, মাস্টারকার্ড, নেক্সাসপে</small>
+                </div>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentGateway" value="cod" onchange="handlePaymentChange(this.value)" />
+              <div class="pay-card-inner">
+                <span class="pay-icon">💵</span>
+                <div class="pay-details">
+                  <strong>ক্যাশ অন ডেলিভারি (COD)</strong>
+                  <small>পণ্য হাতে পেয়ে মূল্য পরিশোধ</small>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Dynamic Gateway Form Input -->
+          <div class="gateway-fields-box" id="gatewayFields">
+            <div id="onuronpayFields">
+              <label class="field-label">অনুরণ আইডি / সিকিউরিটি কী</label>
+              <input type="text" id="onuronKeyInput" class="form-input" value="NIL-BIO-USER-SECURE-99" readonly />
+              <small class="field-hint">অনুরণ ওএস বায়োমেট্রিক স্যান্ডবক্স প্রমাণীকৃত</small>
+            </div>
+            <div id="mfsFields" style="display: none;">
+              <label class="field-label">বিকাশ / নগদ মোবাইল নম্বর</label>
+              <input type="tel" id="mfsPhoneInput" class="form-input" placeholder="০১৭xxxxxxxx" />
+              <small class="field-hint">আপনার অ্যাকাউন্টে একটি ওটিপি (OTP) পাঠানো হবে</small>
+            </div>
+          </div>
+
+          <div class="order-summary-mini">
+            <span>মোট প্রদেয় বিল:</span>
+            <strong class="mini-total" id="step2TotalAmount">৳0</strong>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" class="btn-secondary" onclick="goToStep1()">← পূর্ববর্তী</button>
+            <button type="button" class="btn-primary" onclick="confirmOrder()">অর্ডার নিশ্চিত করুন (Place Order)</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmation & Invoice -->
+        <div class="wizard-content" id="checkoutStep3" style="display: none;">
+          <div class="order-success-screen" id="orderSuccessScreen">
+            <div class="success-icon-animated">✅</div>
+            <h2 class="success-title">অর্ডার সফলভাবে সম্পন্ন হয়েছে!</h2>
+            <p class="success-sub">আপনার অর্ডারের নিশ্চিতকরণ এসএমএস পাঠানো হয়েছে।</p>
+
+            <div class="invoice-card" id="printableInvoice">
+              <div class="invoice-header">
+                <div>
+                  <h4 class="invoice-brand">নীলবাজার (NilBazaar)</h4>
+                  <small>ইনভয়েস #<span id="invOrderId"></span></small>
+                </div>
+                <div class="invoice-meta text-right">
+                  <div class="inv-badge">পরিশোধিত</div>
+                  <small id="invDate"></small>
+                </div>
+              </div>
+              
+              <div class="invoice-details-grid">
+                <div>
+                  <strong>গ্রাহকের তথ্য:</strong>
+                  <div id="invCustName"></div>
+                  <div id="invCustPhone"></div>
+                  <div id="invCustAddr"></div>
+                </div>
+                <div class="text-right">
+                  <strong>পেমেন্ট মাধ্যম:</strong>
+                  <div id="invPaymentGateway"></div>
+                  <div id="invTxId"></div>
+                  <small>আনুমানিক ডেলিভারি: ২৪-৪৮ ঘণ্টা</small>
+                </div>
+              </div>
+
+              <div class="invoice-items-table" id="invItemsTable">
+                <!-- Items list -->
+              </div>
+
+              <div class="invoice-total-row">
+                <span>সর্বমোট পরিশোধিত:</span>
+                <strong id="invTotalPaid">৳0</strong>
+              </div>
+            </div>
+
+            <div class="invoice-actions">
+              <button class="btn-secondary" onclick="printInvoice()">🖨️ ইনভয়েস প্রিন্ট করুন</button>
+              <button class="btn-secondary" onclick="trackFromOrder()">📦 অর্ডার ট্র্যাক করুন</button>
+              <button class="btn-primary" onclick="finishOrderAndShopMore()">নতুন কেনাকাটা করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal-overlay" id="trackModal">
+    <div class="modal-container tracking-container">
+      <button class="modal-close-btn" onclick="closeTrackModal()">✕</button>
+      <h3 class="track-modal-title">লাইভ অর্ডার ট্র্যাকিং (Order Tracker)</h3>
+      <p class="track-modal-sub">আপনার ইনভয়েস ট্র্যাকিং আইডি প্রবেশ করিয়ে রিয়েল-টাইম ডেলিভারি স্ট্যাটাস দেখুন।</p>
+      
+      <div class="track-search-box">
+        <input type="text" id="trackInput" class="form-input" placeholder="ট্র্যাকিং আইডি (যেমন: NBZ-2026-8842)" value="NBZ-2026-8842" />
+        <button class="btn-primary" onclick="lookupOrderTracking()">ট্র্যাক করুন</button>
+      </div>
+
+      <div class="tracking-result-box" id="trackResult">
+        <div class="track-timeline">
+          <div class="timeline-step completed">
+            <div class="timeline-dot">✓</div>
+            <div class="timeline-content">
+              <strong>অর্ডার গৃহীত ও ভেরিফাইড</strong>
+              <small>অনুরণ ক্যাপাবিলিটি স্যান্ডবক্সে ইনভয়েস জেনারেটেড</small>
+            </div>
+          </div>
+          <div class="timeline-step completed">
+            <div class="timeline-dot">✓</div>
+            <div class="timeline-content">
+              <strong>পেমেন্ট সেটেলমেন্ট সম্পন্ন</strong>
+              <small>ট্রানজ্যাকশন আইডি ও লেজার অডিট অটেন্টিক্যাটেড</small>
+            </div>
+          </div>
+          <div class="timeline-step in-progress">
+            <div class="timeline-dot">📦</div>
+            <div class="timeline-content">
+              <strong>প্যাকেজিং ও সিকিউরিটি সিলিং চলছে</strong>
+              <small>ঢাকা সেন্ট্রাল ওয়্যারহাউস</small>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot">🚚</div>
+            <div class="timeline-content">
+              <strong>এক্সপ্রেস কুরিয়ারে হস্তান্তর</strong>
+              <small>ডেলিভারি হিরোর দায়িত্বে</small>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-dot">🏠</div>
+            <div class="timeline-content">
+              <strong>গ্রাহকের ঠিকানায় পৌঁছাবে</strong>
+              <small>প্রত্যাশিত সময়: ২৪ ঘণ্টার মধ্যে</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nilang & Alap Diagnostic Modal -->
+  <div class="modal-overlay" id="diagModal">
+    <div class="modal-container diag-container">
+      <button class="modal-close-btn" onclick="closeDiagModal()">✕</button>
+      <div class="diag-header">
+        <span class="diag-icon">⚡</span>
+        <div>
+          <h3>নীলাং ও আলাপ ইঞ্জিন আর্কিটেকচার ইন্সপেক্টর</h3>
+          <small>Onuron OS Sovereign Application Stack Verification</small>
+        </div>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card">
+          <span class="diag-label">প্রোগ্রামিং ভাষা</span>
+          <strong class="diag-val">Nilang (v0.1.0)</strong>
+        </div>
+        <div class="diag-card">
+          <span class="diag-label">ইউআই ফ্রেমওয়ার্ক</span>
+          <strong class="diag-val">Alap Web Engine</strong>
+        </div>
+        <div class="diag-card">
+          <span class="diag-label">ক্যাপাবিলিটি স্যান্ডবক্স</span>
+          <strong class="diag-val text-success">Active [stdout, network, db]</strong>
+        </div>
+        <div class="diag-card">
+          <span class="diag-label">ব্যাকএন্ড ডোমেইন টেস্ট</span>
+          <strong class="diag-val text-success">10/10 PASS (100%)</strong>
+        </div>
+      </div>
+
+      <div class="diag-terminal-box">
+        <div class="terminal-bar">
+          <span>Nilang Live Terminal Runner</span>
+          <button class="run-test-btn" onclick="runLiveNilangBackend()">রান করুন: nil run main.nil</button>
+        </div>
+        <pre class="terminal-output" id="diagTerminalOutput">
+[NilVM] ক্লিকে 'nil run main.nil' এক্সিকিউট করে লাইভ আউটপুট দেখুন...
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="alap-runtime.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

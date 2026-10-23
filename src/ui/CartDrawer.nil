@@ -1,0 +1,20 @@
+// Alap Declarative Cart & Checkout Components
+import { Component, Column, Text, Button } from "alap/ui";
+
+@Component
+component CartDrawer {
+    @Prop items: Array;
+    @Prop subtotal: Int;
+    @Prop total: Int;
+    @Prop onCheckout: Function;
+
+    build() {
+        Column {
+            Text("শপিং কার্ট")
+            Text("মোট: ৳" + "\(self.total)")
+            Button("চেকআউট করুন") {
+                self.onCheckout();
+            }
+        }
+    }
+}
