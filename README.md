@@ -51,10 +51,10 @@
 
 ## 🧪 ৩. ব্যাকএন্ড ডোমেন টেস্ট স্যুট (10/10 PASS)
 
-নীলাং ল্যাঙ্গুয়েজে লিখিত টেস্ট স্যুট [`test/test_ecommerce.nil`](file:///C:/Users/joysr/Documents/programming%20language/ecommerce-app-nilLang/test/test_ecommerce.nil) শতভাগ সফল হয়েছে:
+নীলাং ল্যাঙ্গুয়েজে লিখিত টেস্ট স্যুট [`test/test_ecommerce.nil`](file:///C:/Users/joysr/Documents/programming%20language/nilbazar/test/test_ecommerce.nil) শতভাগ সফল হয়েছে:
 
 ```text
-PS C:\Users\joysr\Documents\programming language\ecommerce-app-nilLang> nil run .\test\test_ecommerce.nil
+PS C:\Users\joysr\Documents\programming language\nilbazar> nil run .\test\test_ecommerce.nil
 🧪 নীলবাজার (NilBazaar) ইন্টিগ্রেশন টেস্ট স্যুট চালু হচ্ছে...
 
   ✅ [PASS] ক্যাটালগে কমপক্ষে ৮টি পণ্য উপস্থিত রয়েছে
@@ -78,12 +78,12 @@ PS C:\Users\joysr\Documents\programming language\ecommerce-app-nilLang> nil run 
 ## 🚀 ৪. কীভাবে অ্যাপটি চালাবেন? (How to Run)
 
 ### পদ্ধতি ১: ওয়ান-ক্লিক লঞ্চার (সবচেয়ে সহজ)
-প্রজেক্ট ফোল্ডারে থাকা [`launch-web.bat`](file:///C:/Users/joysr/Documents/programming%20language/ecommerce-app-nilLang/launch-web.bat) ফাইলে ডাবল-ক্লিক করুন। এটি স্বয়ংক্রিয়ভাবে ব্যাকএন্ড টেস্ট সম্পন্ন করে ব্রাউজারে `http://localhost:8088` চালু করবে।
+প্রজেক্ট ফোল্ডারে থাকা [`launch-web.bat`](file:///C:/Users/joysr/Documents/programming%20language/nilbazar/launch-web.bat) ফাইলে ডাবল-ক্লিক করুন। এটি স্বয়ংক্রিয়ভাবে ব্যাকএন্ড টেস্ট সম্পন্ন করে ব্রাউজারে `http://localhost:8088` চালু করবে।
 
 ### পদ্ধতি ২: টার্মিনাল থেকে রান
 ```powershell
 # প্রজেক্ট ডিরেক্টরিতে প্রবেশ
-cd "C:\Users\joysr\Documents\programming language\ecommerce-app-nilLang"
+cd "C:\Users\joysr\Documents\programming language\nilbazar"
 
 # ১. নীলাং ডোমেন কোর অ্যাপ্লিকেশন রান
 nil run src\main.nil
@@ -102,7 +102,7 @@ nil run test\test_ecommerce.nil
 ## 📂 ৫. প্রজেক্ট ফাইল স্ট্রাকচার
 
 ```text
-ecommerce-app-nilLang/
+nilbazar/
 ├── nil.json                  # নীলাং প্যাকেজ কনফিগারেশন ও ক্যাপাবিলিটিজ
 ├── go.mod                    # গো মডিউল কনফিগারেশন
 ├── main.go                   # Alap ওয়েব সার্ভার ও API গেটওয়ে

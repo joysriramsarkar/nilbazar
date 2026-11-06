@@ -21,18 +21,18 @@ fn processPayment(gateway, amount, accountRef) {
             "gateway": "Cash On Delivery",
             "amount": amount,
             "txId": "COD-PENDING",
-            "status": "PAYMENT_ON_DELIVERY"
+            "status": "SIMULATED_PAYMENT_ON_DELIVERY"
         };
     } else {
         return { "success": false, "error": "অসমর্থিত পেমেন্ট মেথড", "txId": "" };
     }
 
-    let dummyId = txPrefix + "987654";
+    let dummyId = txPrefix + "SIMULATED-DEMO"; // SIMULATED demo id, not a real transaction
     return {
         "success": true,
         "gateway": gateway,
         "amount": amount,
         "txId": dummyId,
-        "status": "SETTLED"
+        "status": "SIMULATED_SETTLED"
     };
 }

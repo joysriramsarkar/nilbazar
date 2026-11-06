@@ -26,8 +26,9 @@ const state = {
   lastOrder: null
 };
 
-// Seed Products Fallback
-const DEFAULT_PRODUCTS = [
+// Fallback catalog (labelled): used ONLY when GET /api/products is unreachable.
+// Single source of truth is data/products.json served at /api/products.
+const FALLBACK_PRODUCTS = [
   {
     id: "prod-01",
     title: "Onuron Sovereign Phone 1",
@@ -184,10 +185,10 @@ async function loadProducts() {
       const data = await res.json();
       state.products = data;
     } else {
-      state.products = DEFAULT_PRODUCTS;
+      state.products = FALLBACK_PRODUCTS;
     }
   } catch (e) {
-    state.products = DEFAULT_PRODUCTS;
+    state.products = FALLBACK_PRODUCTS;
   }
   applyFiltersAndSort();
 }
@@ -670,38 +671,53 @@ function handlePaymentChange(gateway) {
   }
 }
 
-// Confirm Order
+// Confirm Order — calls the real server API; server recomputes totals and issues the order id.
 async function confirmOrder() {
-  Alap.audio.playSuccessChime();
-
   const customerName = document.getElementById("custName").value || "সম্মানিত গ্রাহক";
   const customerPhone = document.getElementById("custPhone").value || "01700000000";
   const customerAddr = document.getElementById("custAddress").value || "ঢাকা";
-  const selectedPay = document.querySelector('input[name="paymentGateway"]:checked').value;
-
-  const orderId = `NBZ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-  const dateStr = new Date().toLocaleString('bn-BD');
-
+  const selectedPayEl = document.querySelector('input[name="paymentGateway"]:checked');
+  const selectedPay = selectedPayEl ? selectedPayEl.value : "cod";
+  let data;
+  try {
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer: { name: customerName, phone: customerPhone, address: customerAddr },
+        items: state.cart.items.map(i => ({ id: i.id, qty: i.qty })),
+        couponCode: state.cart.couponCode || "",
+        paymentGateway: selectedPay
+      })
+    });
+    data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.success || !data.order) {
+      showToast("❌ অর্ডার ব্যর্থ: " + ((data && data.error) || res.status));
+      return;
+    }
+  } catch (e) {
+    showToast("❌ সার্ভারে সংযোগ ব্যর্থ — অর্ডার তৈরি হয়নি।");
+    return;
+  }
+  Alap.audio.playSuccessChime();
+  const srv = data.order;
   const order = {
-    orderId: orderId,
-    customer: { name: customerName, phone: customerPhone, address: customerAddr },
-    items: [...state.cart.items],
-    total: state.cart.total,
-    paymentGateway: selectedPay,
-    date: dateStr
+    orderId: srv.orderId,
+    customer: srv.customer || { name: customerName, phone: customerPhone, address: customerAddr },
+    items: (srv.items || []).map(i => ({ id: i.id, title: i.title, price: i.price, qty: i.qty, icon: i.icon || "" })),
+    total: srv.total,
+    paymentGateway: srv.paymentGateway || selectedPay,
+    date: srv.createdAt || ""
   };
   state.lastOrder = order;
-
-  // Render Invoice
   document.getElementById("invOrderId").textContent = order.orderId;
   document.getElementById("invDate").textContent = order.date;
-  document.getElementById("invCustName").textContent = order.customer.name;
-  document.getElementById("invCustPhone").textContent = order.customer.phone;
-  document.getElementById("invCustAddr").textContent = order.customer.address;
-  document.getElementById("invPaymentGateway").textContent = selectedPay.toUpperCase();
-  document.getElementById("invTxId").textContent = `TX-${Math.floor(100000 + Math.random() * 900000)}`;
+  document.getElementById("invCustName").textContent = order.customer.name || "";
+  document.getElementById("invCustPhone").textContent = order.customer.phone || "";
+  document.getElementById("invCustAddr").textContent = order.customer.address || "";
+  document.getElementById("invPaymentGateway").textContent = String(order.paymentGateway).toUpperCase();
+  document.getElementById("invTxId").textContent = "SIMULATED — no real payment transaction";
   document.getElementById("invTotalPaid").textContent = Alap.formatCurrency(order.total);
-
   const tableEl = document.getElementById("invItemsTable");
   tableEl.innerHTML = order.items.map(i => `
     <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
@@ -709,17 +725,12 @@ async function confirmOrder() {
       <strong>${Alap.formatCurrency(i.price * i.qty)}</strong>
     </div>
   `).join("");
-
-  // Step 3
   document.getElementById("checkoutStep2").style.display = "none";
   document.getElementById("checkoutStep3").style.display = "block";
   document.getElementById("stepIndicator2").className = "wizard-step";
   document.getElementById("stepIndicator3").className = "wizard-step active";
-
-  // Clear Cart
   state.cart.items = [];
   recalculateCart();
-
   showToast(`🎉 অভিনন্দন! অর্ডার ${order.orderId} সফল হয়েছে।`);
 }
 
@@ -747,10 +758,28 @@ function trackFromOrder() {
     document.getElementById("trackInput").value = state.lastOrder.orderId;
   }
 }
-function lookupOrderTracking() {
+async function lookupOrderTracking() {
   Alap.audio.playClick();
   const id = document.getElementById("trackInput").value.trim();
-  showToast(`🔍 ${id} ট্র্যাকিং তথ্য লোড হয়েছে।`);
+  const box = document.getElementById("trackResult");
+  if (!id) { showToast("⚠️ ট্র্যাকিং আইডি দিন।"); return; }
+  try {
+    const res = await fetch("/api/orders/" + encodeURIComponent(id));
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.found) {
+      if (box) box.innerHTML = "<p>❌ অর্ডার পাওয়া যায়নি: " + id + "</p>";
+      showToast("❌ অর্ডার পাওয়া যায়নি।");
+      return;
+    }
+    const o = data.order || {};
+    if (box) {
+      const steps = (data.timeline || []).map(s => `<div class="timeline-step ${s.done ? "completed" : ""}"><div class="timeline-dot">${s.done ? "✓" : "•"}</div><div class="timeline-content"><strong>${s.name}</strong></div></div>`).join("");
+      box.innerHTML = `<p><strong>${o.orderId || id}</strong> — ${o.status || data.status || ""} — ${Alap.formatCurrency(o.total || 0)}</p><div class="track-timeline">${steps}</div>`;
+    }
+    showToast(`🔍 ${id} ট্র্যাকিং তথ্য লোড হয়েছে।`);
+  } catch (e) {
+    showToast("❌ ট্র্যাকিং ব্যর্থ — সার্ভার unreachable।");
+  }
 }
 
 // Nilang Diagnostic Console Modal
