@@ -30,7 +30,10 @@ fn createOrder(cart, shippingInfo, paymentGateway, accountRef) {
         return { "success": false, "error": payRes.error, "order": null };
     }
 
-    let orderId = "NBZ-SIMULATED-DEMO"; // SIMULATED demo placeholder; real ids are issued by the Go server
+    // Simulated id derived from the cart totals, so a demo order's id at
+    // least names its cart instead of one shared placeholder. Real ids are
+    // issued by the Go server.
+    let orderId = "NBZ-SIM-" + str(cart.total) + "-" + str(cart.itemCount);
     let order = {
         "orderId": orderId,
         "items": cart.items,

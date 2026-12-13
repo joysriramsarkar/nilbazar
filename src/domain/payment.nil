@@ -27,7 +27,20 @@ fn processPayment(gateway, amount, accountRef) {
         return { "success": false, "error": "অসমর্থিত পেমেন্ট মেথড", "txId": "" };
     }
 
-    let dummyId = txPrefix + "SIMULATED-DEMO"; // SIMULATED demo id, not a real transaction
+    // Online gateways need an account reference to debit; without one the
+    // payment cannot be attempted, simulated or otherwise. COD returned
+    // above because it never touches an account.
+    if (type(accountRef) != "STRING") {
+        return { "success": false, "error": "অ্যাকাউন্ট রেফারেন্স আবশ্যক", "txId": "" };
+    }
+    if (len(accountRef) == 0) {
+        return { "success": false, "error": "অ্যাকাউন্ট রেফারেন্স আবশ্যক", "txId": "" };
+    }
+
+    // Simulated id derived from the amount, so a demo payment's id at
+    // least names its amount. Still simulated: real ids are issued by the
+    // Go server. (No clock is read — the manifest grants stdout only.)
+    let dummyId = txPrefix + "SIM-" + str(amount);
     return {
         "success": true,
         "gateway": gateway,

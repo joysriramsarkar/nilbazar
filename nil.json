@@ -6,14 +6,9 @@
   "license": "AGPL-3.0",
   "entry": "src/main.nil",
   "main": "src/main.nil",
-  "targets": ["web", "onuron", "windows", "linux", "android"],
+  "targets": ["web", "windows", "linux", "android"],
   "capabilities": [
-    "stdout",
-    "stdin",
-    "clock",
-    "random",
-    "filesystem",
-    "network"
+    "stdout"
   ],
   "dependencies": {
     "alap/web": "^1.0.0",

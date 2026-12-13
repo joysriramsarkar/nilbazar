@@ -66,6 +66,14 @@ let goodCustomer = { "name": "জয় সরকার", "phone": "01711223344", "
 let successOrder = Checkout.createOrder(cart, goodCustomer, "bkash", "01711223344");
 assert(successOrder.success && successOrder.order.orderId != "", "সঠিক তথ্যে অর্ডার সফলভাবে তৈরি হয়েছে");
 
+// Test 11: Online payment without an account reference is refused
+let noRefOrder = Checkout.createOrder(cart, goodCustomer, "bkash", "");
+assert(!noRefOrder.success, "অ্যাকাউন্ট রেফারেন্স ছাড়া অনলাইন পেমেন্ট প্রত্যাখ্যাত");
+
+// Test 12: COD needs no account reference
+let codOrder = Checkout.createOrder(cart, goodCustomer, "cod", "");
+assert(codOrder.success, "COD-তে অ্যাকাউন্ট রেফারেন্স লাগে না");
+
 puts("\n----------------------------------------------------------");
 puts("📊 টেস্ট ফলাফল: \(passed)/\(total) টি টেস্ট পাস করেছে।");
 if (passed == total) {
