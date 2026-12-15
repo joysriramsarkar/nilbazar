@@ -98,7 +98,14 @@ func TestCheckoutValidatesItemsAndStock(t *testing.T) {
 		t.Fatalf("negative quantity status = %d, want 400", rec.Code)
 	}
 
-	rec := postCheckout(t, `{"items":[{"id":"p1","qty":2}],"customer":{"name":"Test"}}`)
+	if rec := postCheckout(t, `{"items":[{"id":"p1","qty":1}],"customer":{"name":"Test","phone":"123"}}`); rec.Code != http.StatusBadRequest {
+		t.Fatalf("short phone status = %d, want 400", rec.Code)
+	}
+	if rec := postCheckout(t, `{"items":[{"id":"p1","qty":1}],"customer":{"name":"Test","phone":"01711223344","address":"Dhaka, Bangladesh"},"paymentGateway":"bitcoin"}`); rec.Code != http.StatusBadRequest {
+		t.Fatalf("unsupported gateway status = %d, want 400", rec.Code)
+	}
+
+	rec := postCheckout(t, `{"items":[{"id":"p1","qty":2}],"customer":{"name":"Test","phone":"01711223344","address":"Dhaka, Bangladesh"},"paymentGateway":"cod"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("valid checkout status = %d, want 200: %s", rec.Code, rec.Body.String())
 	}

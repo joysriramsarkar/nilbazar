@@ -237,6 +237,29 @@ func handleCheckout(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "cart is empty"})
 		return
 	}
+	// Validate the customer and payment method server-side: the browser is
+	// not the authority for what a valid order looks like.
+	custName, _ := req.Customer["name"].(string)
+	custPhone, _ := req.Customer["phone"].(string)
+	custAddr, _ := req.Customer["address"].(string)
+	if len(strings.TrimSpace(custName)) < 2 {
+		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "customer name is required"})
+		return
+	}
+	if len(strings.TrimSpace(custPhone)) < 11 {
+		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "a valid 11-digit phone number is required"})
+		return
+	}
+	if len(strings.TrimSpace(custAddr)) < 5 {
+		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "a detailed delivery address is required"})
+		return
+	}
+	switch req.PaymentGateway {
+	case "", "cod", "bkash", "nagad", "onuronpay", "card":
+	default:
+		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "unsupported payment gateway"})
+		return
+	}
 	coupon := strings.ToUpper(strings.TrimSpace(req.CouponCode))
 	if coupon != "" && coupon != "NILANG20" && coupon != "ONURON500" && coupon != "FREESHIP" {
 		writeJSON(w, 400, map[string]interface{}{"success": false, "error": "invalid coupon code"})

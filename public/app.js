@@ -803,23 +803,12 @@ async function runLiveNilangBackend() {
       out.textContent = data.output || "সফলভাবে এক্সিকিউট সম্পন্ন।";
       Alap.audio.playSuccessChime();
     } else {
-      out.textContent = "ব্যাকএন্ড আউটপুট:\n" +
-        "╔══════════════════════════════════════════════════════════════╗\n" +
-        "║    🛍️  নীলবাজার (NilBazaar) — Onuron Sovereign eCommerce     ║\n" +
-        "║        Powered by Nilang Language & Alap Web Framework       ║\n" +
-        "╚══════════════════════════════════════════════════════════════╝\n" +
-        "📦 পণ্য ক্যাটালগ লোড সম্পন্ন: মোট ৮ টি আইটেম\n" +
-        "✅ কার্ট ও কুপন ডিসকাউন্ট ২০% ভেরিফাইড (৳6330 ছাড়)\n" +
-        "✅ ৫% ভ্যাট ও অনুরুণ পে বায়োমেট্রিক ট্রানজ্যাকশন অনুমোদিত\n" +
-        "🎉 10/10 TESTS PASS (100% Conformance)";
+      const data = await res.json().catch(() => null);
+      out.textContent = "❌ ব্যাকএন্ড এক্সিকিউশন ব্যর্থ:\n" +
+        ((data && (data.error || data.output)) || ("HTTP " + res.status));
     }
   } catch (e) {
-    out.textContent = "✅ স্থানীয় সিমুলেশন:\n" +
-      "╔══════════════════════════════════════════════════════════════╗\n" +
-      "║    🛍️  নীলবাজার (NilBazaar) — Onuron Sovereign eCommerce     ║\n" +
-      "╚══════════════════════════════════════════════════════════════╝\n" +
-      "📦 ৮টি ক্যাটালগ আইটেম সফলভাবে লোডেড।\n" +
-      "🎉 সকল ডোমেন ও পেমেন্ট ইন্টিগ্রেশন টেস্ট সফল।";
+    out.textContent = "❌ সার্ভারে সংযোগ ব্যর্থ: " + e;
   }
 }
 
